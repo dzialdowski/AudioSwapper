@@ -93,7 +93,7 @@
 			waveColor: '#a78bfa', // purple-400
 			progressColor: '#c084fc', // purple-400
 			cursorWidth: 0, // ukrywamy domyślny kursor
-			height: 80,
+			height: 100,
 			normalize: true,
 			interact: false, // seek odbywa się po osi wideo
 			autoScroll: false
@@ -239,7 +239,7 @@
 <div class="flex h-screen flex-col overflow-hidden bg-neutral-950 font-sans text-neutral-100">
 	<!-- HEADER -->
 	<header
-		class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900 px-6 py-4"
+		class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900 px-4 py-3 md:px-6 md:py-4"
 	>
 		<h1
 			class="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent"
@@ -257,9 +257,9 @@
 	</header>
 
 	<!-- MAIN WORKSPACE -->
-	<main class="flex flex-1 overflow-hidden">
+	<main class="flex flex-1 flex-col overflow-hidden md:flex-row">
 		<!-- VIDEO PREVIEW (CENTER) -->
-		<div class="relative flex flex-1 flex-col items-center justify-center bg-black p-6">
+		<div class="relative flex flex-1 flex-col items-center justify-center bg-black p-4 md:p-6">
 			{#if videoFile}
 				<video
 					bind:this={videoElement}
@@ -280,7 +280,7 @@
 						<!-- svelte-ignore a11y_media_has_caption -->
 						<video
 							src={resultUrl}
-							class="mb-8 h-64 rounded-xl border-2 border-emerald-500/30 shadow-2xl shadow-emerald-500/20"
+							class="mb-8 h-48 w-full max-w-2xl rounded-xl border-2 border-emerald-500/30 shadow-2xl shadow-emerald-500/20 md:h-64"
 							controls
 						></video>
 
@@ -312,198 +312,199 @@
 		</div>
 
 		<!-- RIGHT SIDEBAR (SETTINGS) -->
-		<div class="flex w-96 flex-col border-b border-l border-neutral-800 bg-neutral-900">
-			<div class="flex-1 space-y-8 overflow-y-auto p-6">
-				<!-- VIDEO UPLOAD -->
-				<section>
-					<h3 class="mb-3 text-sm font-bold tracking-wider text-neutral-500 uppercase">
-						1. Wideo Bazowe
-					</h3>
-					<label
-						class="flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-700 bg-neutral-800/50 transition-colors hover:border-indigo-500 hover:bg-neutral-800"
-					>
-						{#if videoFile}
-							<div class="w-full overflow-hidden px-4 text-center">
-								<p class="w-full truncate text-sm font-medium text-indigo-400">{videoFile.name}</p>
-								<p class="mt-1 text-xs text-neutral-500">Kliknij, by zmienić (max 10 min)</p>
-							</div>
-						{:else}
-							<Upload class="mb-2 h-6 w-6 text-neutral-500" />
-							<p class="text-sm text-neutral-400">Wybierz wideo</p>
-						{/if}
-						<input
-							type="file"
-							accept="video/mp4,video/webm"
-							class="hidden"
-							onchange={handleVideoUpload}
-						/>
-					</label>
-				</section>
-
-				<!-- AUDIO UPLOAD -->
-				<section>
-					<h3 class="mb-3 text-sm font-bold tracking-wider text-neutral-500 uppercase">
-						2. Ścieżka Audio
-					</h3>
-					<label
-						class="flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-700 bg-neutral-800/50 transition-colors hover:border-purple-500 hover:bg-neutral-800"
-					>
-						{#if audioFile}
-							<div class="w-full overflow-hidden px-4 text-center">
-								<p class="w-full truncate text-sm font-medium text-purple-400">{audioFile.name}</p>
-								<p class="mt-1 text-xs text-neutral-500">Zmień plik</p>
-							</div>
-						{:else}
-							<Upload class="mb-2 h-6 w-6 text-neutral-500" />
-							<p class="text-sm text-neutral-400">Wybierz audio (MP3/WAV)</p>
-						{/if}
-						<input type="file" accept="audio/*" class="hidden" onchange={handleAudioUpload} />
-					</label>
-				</section>
-
-				<!-- OPTIONS -->
-				{#if videoFile && audioFile}
-					<section class="animate-in fade-in space-y-3">
-						<h3 class="mb-3 text-sm font-bold tracking-wider text-neutral-500 uppercase">
-							3. Eksport i Odtwarzanie
+		<div
+			class="flex w-full min-h-0 flex-1 flex-col border-t border-neutral-800 bg-neutral-900 md:flex-none md:w-96 md:border-t-0 md:border-l"
+		>
+			<div class="flex-1 space-y-4 overflow-y-auto p-3 md:space-y-8 md:p-6 lg:overflow-visible">
+				<div class="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-8">
+					<!-- VIDEO UPLOAD -->
+					<section>
+						<h3 class="mb-2 text-[10px] font-bold tracking-wider text-neutral-500 uppercase md:mb-3 md:text-sm">
+							1. Wideo Bazowe
 						</h3>
+						<label
+							class="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-700 bg-neutral-800/50 transition-colors hover:border-indigo-500 hover:bg-neutral-800 md:h-32"
+						>
+							{#if videoFile}
+								<div class="w-full overflow-hidden px-2 text-center md:px-4">
+									<p class="w-full truncate text-xs font-medium text-indigo-400 md:text-sm">
+										{videoFile.name}
+									</p>
+									<p class="mt-0.5 text-[10px] text-neutral-500 md:text-xs">Kliknij, by zmienić</p>
+								</div>
+							{:else}
+								<Upload class="mb-1 h-5 w-5 text-neutral-500 md:mb-2 md:h-6 md:w-6" />
+								<p class="text-xs text-neutral-400">Wideo</p>
+							{/if}
+							<input
+								type="file"
+								accept="video/mp4,video/webm"
+								class="hidden"
+								onchange={handleVideoUpload}
+							/>
+						</label>
+					</section>
 
+					<!-- AUDIO UPLOAD -->
+					<section>
+						<h3 class="mb-2 text-[10px] font-bold tracking-wider text-neutral-500 uppercase md:mb-3 md:text-sm">
+							2. Ścieżka Audio
+						</h3>
+						<label
+							class="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-700 bg-neutral-800/50 transition-colors hover:border-purple-500 hover:bg-neutral-800 md:h-32"
+						>
+							{#if audioFile}
+								<div class="w-full overflow-hidden px-2 text-center md:px-4">
+									<p class="w-full truncate text-xs font-medium text-purple-400 md:text-sm">
+										{audioFile.name}
+									</p>
+									<p class="mt-0.5 text-[10px] text-neutral-500 md:text-xs">Zmień plik</p>
+								</div>
+							{:else}
+								<Upload class="mb-1 h-5 w-5 text-neutral-500 md:mb-2 md:h-6 md:w-6" />
+								<p class="text-xs text-neutral-400">Audio</p>
+							{/if}
+							<input type="file" accept="audio/*" class="hidden" onchange={handleAudioUpload} />
+						</label>
+					</section>
+				</div>
+			</div>
+
+			<!-- OPTIONS -->
+			{#if videoFile && audioFile}
+				<section class="animate-in fade-in space-y-3 p-3 pt-0 md:mt-0 md:p-6 md:pt-0">
+					<h3 class="mb-2 text-[10px] font-bold tracking-wider text-neutral-500 uppercase md:mb-3 md:text-sm">
+						3. Eksport i Odtwarzanie
+					</h3>
+
+					<div class="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-3">
 						<!-- MUTE ORIGINAL AUDIO TOGGLE -->
 						<div
-							class="flex items-center space-x-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4"
+							class="flex items-center space-x-2 rounded-xl border border-neutral-800 bg-neutral-950 p-2 md:space-x-3 md:p-4"
 						>
 							<input
 								type="checkbox"
 								id="muteOriginal"
 								bind:checked={originalVideoMuted}
-								class="h-5 w-5 rounded border-neutral-700 bg-neutral-800 text-purple-500 focus:ring-purple-500 focus:ring-offset-neutral-950"
+								class="h-4 w-4 rounded border-neutral-700 bg-neutral-800 text-purple-500 focus:ring-purple-500 focus:ring-offset-neutral-950 md:h-5 md:w-5"
 							/>
 							<label
 								for="muteOriginal"
-								class="flex-1 cursor-pointer text-sm text-neutral-300 select-none"
+								class="flex-1 cursor-pointer text-[10px] text-neutral-300 select-none md:text-sm"
 							>
-								Wycisz podgląd wideo na Playerze
+								Wycisz podgląd
 							</label>
 						</div>
 
 						<!-- MIX AUDIO EXPORT TOGGLE -->
 						<div
-							class="mb-6 flex items-center space-x-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4"
+							class="flex items-center space-x-2 rounded-xl border border-neutral-800 bg-neutral-950 p-2 md:space-x-3 md:p-4"
 						>
 							<input
 								type="checkbox"
 								id="keepOriginal"
 								bind:checked={keepOriginalAudio}
-								class="h-5 w-5 rounded border-neutral-700 bg-neutral-800 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-neutral-950"
+								class="h-4 w-4 rounded border-neutral-700 bg-neutral-800 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-neutral-950 md:h-5 md:w-5"
 							/>
 							<label
 								for="keepOriginal"
-								class="flex-1 cursor-pointer text-sm text-neutral-300 select-none"
+								class="flex-1 cursor-pointer text-[10px] text-neutral-300 select-none md:text-sm"
 							>
-								Zmieszaj z oryginałem w wyeksportowanym wideo
+								Zmieszaj audio
 							</label>
 						</div>
+					</div>
 
-						<button
-							onclick={handleProcess}
-							disabled={isProcessing}
-							class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-4 font-bold text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:bg-neutral-800 disabled:text-neutral-500 disabled:opacity-50"
-						>
-							{#if isProcessing}
-								<Loader2 size={20} class="animate-spin" /> Przetwarzanie... ({progress}%)
-							{:else}
-								<Settings size={20} /> Połącz i wygeneruj
-							{/if}
-						</button>
-
+					<button
+						onclick={handleProcess}
+						disabled={isProcessing}
+						class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 font-bold text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:bg-neutral-800 disabled:text-neutral-500 disabled:opacity-50 md:py-4"
+					>
 						{#if isProcessing}
-							<div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-neutral-800">
-								<div
-									class="h-1 rounded-full bg-linear-to-r from-indigo-500 to-purple-500 transition-all duration-300"
-									style="width: {progress}%"
-								></div>
+							<div class="flex items-center gap-2">
+								<Loader2 size={16} class="animate-spin md:size-18" />
+								<span class="text-xs md:text-base">{progress}%</span>
 							</div>
+						{:else}
+							<Settings size={18} class="md:size-20" /> <span class="text-xs md:text-base">Połącz i wygeneruj</span>
 						{/if}
-					</section>
-				{/if}
-			</div>
+					</button>
+
+					{#if isProcessing}
+						<div class="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-neutral-800 md:mt-2">
+							<div
+								class="h-1 rounded-full bg-linear-to-r from-indigo-500 to-purple-500 transition-all duration-300"
+								style="width: {progress}%"
+							></div>
+						</div>
+					{/if}
+				</section>
+			{/if}
 		</div>
 	</main>
 
 	<!-- TIMELINE EDITOR -->
 	{#if videoFile && audioFile}
 		<div
-			class="relative flex h-64 min-h-64 shrink-0 flex-col border-t border-neutral-800 bg-neutral-900"
+			class="relative flex h-auto min-h-48 shrink-0 flex-col border-t border-neutral-800 bg-neutral-900 md:h-72 md:min-h-72"
 		>
 			<!-- TOOLBAR -->
-			<div class="flex h-12 items-center gap-4 border-b border-neutral-800 bg-neutral-950 px-4">
-				<div class="flex items-center gap-2">
+			<div
+				class="flex h-auto items-center gap-2 border-b border-neutral-800 bg-neutral-950 px-3 py-1.5 md:h-12 md:gap-4 md:px-4 md:py-0"
+			>
+				<div class="flex items-center gap-1.5 md:gap-2">
 					<button
 						onclick={rewindVideo}
-						class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-800 text-neutral-400 shadow-lg transition hover:bg-neutral-700 hover:text-white"
+						class="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-800 text-neutral-400 shadow-lg transition hover:bg-neutral-700 hover:text-white md:h-8 md:w-8"
 						title="Przewiń do początku wideo"
 					>
-						<RotateCcw size={16} />
+						<RotateCcw size={14} class="md:size-16" />
 					</button>
 					<button
 						onclick={togglePlay}
-						class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500"
+						class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500 md:h-8 md:w-8"
 						title={isPlaying ? 'Pauza' : 'Odtwarzaj'}
 					>
 						{#if isPlaying}
-							<Pause size={16} class="fill-current" />
+							<Pause size={14} class="fill-current md:size-16" />
 						{:else}
-							<Play size={16} class="ml-0.5 fill-current" />
+							<Play size={14} class="ml-0.5 fill-current md:size-16" />
 						{/if}
 					</button>
 				</div>
 				<div
-					class="rounded border border-neutral-800 bg-neutral-900 px-2 py-1 font-mono text-sm text-neutral-400"
+					class="flex items-center gap-1 rounded border border-neutral-800 bg-neutral-900 px-1.5 py-0.5 font-mono text-[10px] text-neutral-400 md:px-2 md:py-1 md:text-sm"
 				>
-					<span class="text-white">{videoCurrentTime.toFixed(2)}s</span> / {videoDuration.toFixed(
-						2
-					)}s
+					<span class="text-white">{videoCurrentTime.toFixed(2)}s</span>
+					<span class="opacity-30">/</span>
+					<span>{videoDuration.toFixed(1)}s</span>
 				</div>
 
 				<div
-					class="flex items-center gap-2 rounded border border-neutral-800 bg-neutral-900 px-2 py-1 text-sm"
+					class="flex items-center gap-1.5 rounded border border-neutral-800 bg-neutral-900 px-1.5 py-0.5 text-[10px] md:gap-2 md:px-2 md:py-1 md:text-sm"
 				>
-					<span class="text-neutral-500">Audio Start:</span>
+					<span class="text-neutral-500 hidden sm:inline">Audio Start:</span>
 					<input
 						type="number"
 						bind:value={audioStartTime}
 						step="0.1"
 						min="0"
 						oninput={handleManualTimeEdit}
-						class="w-20 rounded border border-neutral-700 bg-neutral-950 px-1 py-0.5 pl-2 text-white transition focus:border-indigo-500 focus:outline-hidden"
+						class="w-12 rounded border border-neutral-700 bg-neutral-950 px-1 py-0.5 text-center text-white transition focus:border-indigo-500 focus:outline-hidden md:w-20 md:px-1 md:pl-2 md:text-left"
 					/>
 					<span class="text-neutral-500">s</span>
 				</div>
 
-				<div class="ml-auto flex items-center gap-2 truncate text-sm text-neutral-500">
+				<div class="hidden items-center gap-2 truncate text-sm text-neutral-500 sm:flex lg:ml-auto">
 					<span class="h-2 w-2 shrink-0 rounded-full bg-purple-500"></span>
 					Scrolluj / Edytuj czas aby wymierzyć start
 				</div>
 			</div>
 
 			<!-- TRACKS -->
-			<div class="flex flex-1" bind:clientWidth={editorWidth}>
-				<!-- HEADERS -->
-				<div
-					class="z-20 flex w-32 flex-col border-r border-neutral-800 bg-neutral-950 shadow-[4px_0_10px_rgba(0,0,0,0.5)]"
-				>
-					<div
-						class="flex flex-1 items-center border-b border-neutral-800 px-4 text-xs font-bold text-neutral-500"
-					>
-						WIDEO <br />(Fixed)
-					</div>
-					<div class="flex flex-1 items-center px-4 text-xs font-bold text-neutral-500">
-						AUDIO <br />(Scroll)
-					</div>
-				</div>
-
+			<div class="flex flex-1 flex-col overflow-hidden" bind:clientWidth={editorWidth}>
 				<!-- TIMELINES CONTAINER -->
-				<div class="relative flex-1 overflow-hidden bg-neutral-900">
+				<div class="relative flex-1 bg-neutral-900">
 					<!-- PLAYHEAD (działa na obie osie chronologicznie) -->
 					<div
 						class="pointer-events-none absolute top-0 bottom-0 z-50 w-px bg-red-500 shadow-[0_0_4px_rgba(239,68,68,0.8)]"
@@ -514,42 +515,58 @@
 					</div>
 
 					<!-- VIDEO TRACK -->
-					<div
-						class="group relative h-1/2 cursor-pointer border-b border-neutral-800"
-						onclick={seekVideo}
-						onkeydown={(e) => {
-							if (e.key === 'Enter') seekVideo(e as unknown as MouseEvent);
-						}}
-						role="button"
-						tabindex="0"
-					>
-						<!-- Tło reprezentujące wideo -->
+					<div class="flex h-[80px] flex-col border-b border-neutral-800 md:h-[100px]">
 						<div
-							class="absolute inset-y-2 right-0 left-0 overflow-hidden rounded-md border border-indigo-500/20 bg-indigo-900/30"
+							class="bg-neutral-950/40 px-3 py-1 text-[9px] font-bold tracking-widest text-neutral-500 uppercase md:text-[10px]"
 						>
-							<!-- Progress highlight -->
+							Wideo (Fixed)
+						</div>
+						<div
+							class="group relative flex-1 cursor-pointer"
+							onclick={seekVideo}
+							onkeydown={(e) => {
+								if (e.key === 'Enter') seekVideo(e as unknown as MouseEvent);
+							}}
+							role="button"
+							tabindex="0"
+						>
+							<!-- Tło reprezentujące wideo -->
 							<div
-								class="absolute inset-y-0 left-0 bg-indigo-500/20"
-								style="width: {(videoCurrentTime / (videoDuration || 1)) * 100}%"
-							></div>
-							<div
-								class="flex h-full w-full items-center justify-center opacity-0 transition duration-200 group-hover:opacity-100"
+								class="absolute inset-y-2 right-4 left-4 overflow-hidden rounded-md border border-indigo-500/20 bg-indigo-900/30"
 							>
-								<p class="rounded bg-black/50 px-2 py-1 text-xs font-medium text-indigo-400">
-									Kliknij by przewinąć
-								</p>
+								<!-- Progress highlight -->
+								<div
+									class="absolute inset-y-0 left-0 bg-indigo-500/20"
+									style="width: {(videoCurrentTime / (videoDuration || 1)) * 100}%"
+								></div>
+								<div
+									class="flex h-full w-full items-center justify-center opacity-0 transition duration-200 group-hover:opacity-100"
+								>
+									<p class="rounded bg-black/50 px-2 py-1 text-xs font-medium text-indigo-400">
+										Kliknij by przewinąć
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>
 
 					<!-- AUDIO TRACK -->
-					<div class="relative h-1/2 bg-neutral-950/50 transition-colors hover:bg-neutral-900">
-						<!-- Kontener wavesurfer ma wbudowany scroll -->
+					<div
+						class="flex h-[120px] flex-col bg-neutral-950/20 transition-colors hover:bg-neutral-900 md:h-[140px]"
+					>
 						<div
-							bind:this={waveformContainer}
-							class="absolute inset-0 h-full w-full overflow-hidden"
-							title="Przeciągnij by przewinąć audio (Scroll)"
-						></div>
+							class="bg-neutral-950/40 px-3 py-1 text-[9px] font-bold tracking-widest text-neutral-500 uppercase md:text-[10px]"
+						>
+							Audio (Scroll)
+						</div>
+						<div class="relative flex-1">
+							<!-- Kontener wavesurfer ma wbudowany scroll -->
+							<div
+								bind:this={waveformContainer}
+								class="absolute inset-0 h-full w-full"
+								title="Przeciągnij by przewinąć audio (Scroll)"
+							></div>
+						</div>
 					</div>
 				</div>
 			</div>
